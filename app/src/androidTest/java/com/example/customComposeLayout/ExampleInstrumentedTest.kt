@@ -1,4 +1,4 @@
-package com.example.tooltip
+package com.example.customComposeLayout
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

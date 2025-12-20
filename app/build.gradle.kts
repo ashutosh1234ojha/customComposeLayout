@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.tooltip"
+    namespace = "com.example.customComposeLayout"
     compileSdk {
         version = release(36)
     }
