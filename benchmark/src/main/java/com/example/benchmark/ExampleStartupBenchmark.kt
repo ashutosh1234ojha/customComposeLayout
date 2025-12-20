@@ -1,10 +1,14 @@
 package com.example.benchmark
 
 import androidx.benchmark.macro.CompilationMode
+import androidx.benchmark.macro.FrameTimingMetric
+import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.benchmark.macro.StartupMode
 import androidx.benchmark.macro.StartupTimingMetric
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Direction
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,4 +40,31 @@ class ExampleStartupBenchmark {
         pressHome()
         startActivityAndWait()
     }
+
+    @Test
+    fun scrollAndNavigate() = benchmarkRule.measureRepeated(
+        packageName = "com.example.customComposeLayout",
+        metrics = listOf(FrameTimingMetric()),
+        iterations = 5,
+        startupMode = StartupMode.WARM
+    ) {
+       // pressHome()
+        startActivityAndWait()
+        addElementsAndScrollDown()
+    }
+}
+
+fun MacrobenchmarkScope.addElementsAndScrollDown(){
+    val button = device.findObject(By.text("Click to add elements"))
+    val list = device.findObject(By.res("item_list"))
+    repeat(30){
+        button.click()
+    }
+
+    device.waitForIdle()
+    list.setGestureMargin(device.displayWidth/5)
+    list.fling(Direction.DOWN)
+    device.findObject(By.text("Element 30")).click()
+    device.waitForIdle()
+
 }
