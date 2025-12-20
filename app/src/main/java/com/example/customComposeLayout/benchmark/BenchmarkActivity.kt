@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
@@ -31,13 +32,12 @@ class BenchmarkActivity : ComponentActivity() {
                     modifier = Modifier
                         .systemBarsPadding()
                         .fillMaxSize()
-                ) {
+                ) {padding->
                     val list = remember { mutableStateListOf<String>() }
 
-                    Column() {
+                    Column {
                         Button(onClick = {
                             list.add("Element ${list.size + 1}")
-//
                         }) {
                             Text("Click to add elements")
                         }

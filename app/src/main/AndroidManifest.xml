@@ -11,6 +11,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tooltip">
+        <profileable android:shell="true"
+            />
+
         <activity
             android:name=".benchmark.BenchmarkActivity"
             android:exported="true"
