@@ -12,6 +12,8 @@ import androidx.test.uiautomator.Direction
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import androidx.test.uiautomator.Until
+
 
 /**
  * This is an example startup benchmark.
@@ -48,7 +50,7 @@ class ExampleStartupBenchmark {
         iterations = 5,
         startupMode = StartupMode.WARM
     ) {
-       // pressHome()
+//        pressHome()
         startActivityAndWait()
         addElementsAndScrollDown()
     }
@@ -65,6 +67,6 @@ fun MacrobenchmarkScope.addElementsAndScrollDown(){
     list.setGestureMargin(device.displayWidth/5)
     list.fling(Direction.DOWN)
     device.findObject(By.text("Element 30")).click()
-    device.waitForIdle()
+    device.wait(Until.hasObject(By.text("Element 30")),5000)
 
 }
