@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "Tooltip"
 include(":app")
 include(":benchmark")
+include(":baselineprofile")
