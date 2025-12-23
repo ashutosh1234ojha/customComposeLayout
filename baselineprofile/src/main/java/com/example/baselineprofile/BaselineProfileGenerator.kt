@@ -57,37 +57,25 @@ class BaselineProfileGenerator {
             pressHome()
             startActivityAndWait()
             addElementsAndScrollDown()
+        }
+    }
+
+    @Test
+    fun generateDetailsScreen() {
+        // The application id for the running build variant is read from the instrumentation arguments.
+        rule.collect(
+            packageName = InstrumentationRegistry.getArguments().getString("targetAppId")
+                ?: throw Exception("targetAppId not passed as instrumentation runner arg"),
+
+            // See: https://d.android.com/topic/performance/baselineprofiles/dex-layout-optimizations
+            includeInStartupProfile = true
+        ) {
+            pressHome()
+            startActivityAndWait()
+
+            inputValueTest()
 
 
         }
     }
-
-//    @Test
-//    fun scrollAndNavigate() {
-//        rule.collect(
-//            packageName = InstrumentationRegistry.getArguments().getString("targetAppId")
-//                ?: throw Exception("targetAppId not passed as instrumentation runner arg"),
-//            includeInStartupProfile = true
-//
-//        ) {
-//            pressHome()
-//            startActivityAndWait()
-//            addElementsAndScrollDown()
-//        }
-//    }
 }
-
-//fun MacrobenchmarkScope.addElementsAndScrollDownOne(){
-//    val button = device.findObject(By.text("Click to add elements"))
-//    val list = device.findObject(By.res("item_list"))
-//    repeat(30){
-//        button.click()
-//    }
-//
-//    device.waitForIdle()
-//    list.setGestureMargin(device.displayWidth/5)
-//    list.fling(Direction.DOWN)
-//    device.findObject(By.text("Element 30")).click()
-//    device.wait(Until.hasObject(By.text("Element 30")),5000)
-//
-//}

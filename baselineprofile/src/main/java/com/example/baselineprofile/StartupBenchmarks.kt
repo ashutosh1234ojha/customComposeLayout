@@ -99,8 +99,18 @@ class StartupBenchmarks {
 }
 
 fun MacrobenchmarkScope.addElementsAndScrollDown() {
-    val button = device.findObject(By.text("Click to add elements"))
-    val list = device.findObject(By.res("item_list"))
+    val button = device.wait(
+        Until.findObject(By.text("Click to add elements")),
+        5_000
+    )
+    requireNotNull(button) { "Add elements button not found" }
+
+    val list = device.wait(
+        Until.findObject(By.res("item_list")),
+        5_000
+    )
+    requireNotNull(list) { "Item list not found" }
+
     repeat(30) {
         button.click()
     }
@@ -108,29 +118,64 @@ fun MacrobenchmarkScope.addElementsAndScrollDown() {
     device.waitForIdle()
     list.setGestureMargin(device.displayWidth / 5)
     list.fling(Direction.DOWN)
-    device.findObject(By.text("Element 30")).click()
-    device.wait(Until.hasObject(By.text("Element 30")), 5000)
+    val element30 = device.wait(
+        Until.findObject(By.text("Element 30")),
+        5_000
+    )
+    requireNotNull(element30) { "Element 30 not found" }
+    element30.click()
+
+
+    device.waitForIdle()
+
 
 }
 
 fun MacrobenchmarkScope.inputValueTest() {
-    val button = device.findObject(By.text("Click to add elements"))
-    val list = device.findObject(By.res("item_list"))
+    device.waitForIdle()
+
+    val button = device.wait(
+        Until.findObject(By.text("Click to add elements")),
+        5_000
+    )
+    requireNotNull(button)
+
     repeat(3) {
         button.click()
     }
 
     device.waitForIdle()
-    device.findObject(By.text("Element 1")).click()
-//    device.wait(Until.hasObject(By.text("Element 1")),5000)
 
-    val inputField = device.findObject(By.res("OutlinedTextField"))
-    requireNotNull(inputField)
-    val typeText = "Ashutosh"
+    val element1 = device.wait(
+        Until.findObject(By.text("Element 1")),
+        5_000
+    )
+    requireNotNull(element1)
+    element1.click()
+
+    device.waitForIdle()
+
+    val inputField = device.wait(
+        Until.findObject(By.res("OutlinedTextField")),
+        5_000
+    )
+    requireNotNull(inputField) { "Input field not found" }
+
     inputField.click()
-    device.wait(Until.hasObject(By.pkg("com.google.android.inputmethod.latin")), 5000)
-    inputField.text = typeText
-    device.wait(Until.hasObject(By.text(typeText)), 5000)
 
+    // wait for keyboard
+    device.wait(
+        Until.hasObject(By.pkg("com.google.android.inputmethod.latin")),
+        5_000
+    )
 
+    inputField.text = "Ashutosh"
+
+    device.wait(
+        Until.hasObject(By.text("Ashutosh")),
+        5_000
+    )
+
+    device.pressBack() // close keyboard
+    device.waitForIdle()
 }
