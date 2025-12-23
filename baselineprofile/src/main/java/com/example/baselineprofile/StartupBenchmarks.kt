@@ -98,25 +98,25 @@ class StartupBenchmarks {
     }
 }
 
-fun MacrobenchmarkScope.addElementsAndScrollDown(){
+fun MacrobenchmarkScope.addElementsAndScrollDown() {
     val button = device.findObject(By.text("Click to add elements"))
     val list = device.findObject(By.res("item_list"))
-    repeat(30){
+    repeat(30) {
         button.click()
     }
 
     device.waitForIdle()
-    list.setGestureMargin(device.displayWidth/5)
+    list.setGestureMargin(device.displayWidth / 5)
     list.fling(Direction.DOWN)
     device.findObject(By.text("Element 30")).click()
-    device.wait(Until.hasObject(By.text("Element 30")),5000)
+    device.wait(Until.hasObject(By.text("Element 30")), 5000)
 
 }
 
-fun MacrobenchmarkScope.inputValueTest(){
+fun MacrobenchmarkScope.inputValueTest() {
     val button = device.findObject(By.text("Click to add elements"))
     val list = device.findObject(By.res("item_list"))
-    repeat(3){
+    repeat(3) {
         button.click()
     }
 
@@ -124,15 +124,13 @@ fun MacrobenchmarkScope.inputValueTest(){
     device.findObject(By.text("Element 1")).click()
 //    device.wait(Until.hasObject(By.text("Element 1")),5000)
 
-    val inputField= device.findObject(By.res("OutlinedTextField"))
+    val inputField = device.findObject(By.res("OutlinedTextField"))
     requireNotNull(inputField)
-    val typeText= "Ashutosh"
+    val typeText = "Ashutosh"
     inputField.click()
     device.wait(Until.hasObject(By.pkg("com.google.android.inputmethod.latin")), 5000)
-    inputField.text=typeText
-        device.wait(Until.hasObject(By.text(typeText)),5000)
-
-
+    inputField.text = typeText
+    device.wait(Until.hasObject(By.text(typeText)), 5000)
 
 
 }
