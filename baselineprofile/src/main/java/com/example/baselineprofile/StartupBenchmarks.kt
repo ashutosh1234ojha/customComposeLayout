@@ -83,6 +83,19 @@ class StartupBenchmarks {
         startActivityAndWait()
         addElementsAndScrollDown()
     }
+
+    @Test
+    fun inputValue() = rule.measureRepeated(
+        packageName = InstrumentationRegistry.getArguments().getString("targetAppId")
+            ?: throw Exception("targetAppId not passed as instrumentation runner arg"),
+        metrics = listOf(FrameTimingMetric()),
+        iterations = 2,
+        startupMode = StartupMode.WARM
+    ) {
+//        pressHome()
+        startActivityAndWait()
+        inputValueTest()
+    }
 }
 
 fun MacrobenchmarkScope.addElementsAndScrollDown(){
@@ -97,5 +110,29 @@ fun MacrobenchmarkScope.addElementsAndScrollDown(){
     list.fling(Direction.DOWN)
     device.findObject(By.text("Element 30")).click()
     device.wait(Until.hasObject(By.text("Element 30")),5000)
+
+}
+
+fun MacrobenchmarkScope.inputValueTest(){
+    val button = device.findObject(By.text("Click to add elements"))
+    val list = device.findObject(By.res("item_list"))
+    repeat(3){
+        button.click()
+    }
+
+    device.waitForIdle()
+    device.findObject(By.text("Element 1")).click()
+//    device.wait(Until.hasObject(By.text("Element 1")),5000)
+
+    val inputField= device.findObject(By.res("OutlinedTextField"))
+    requireNotNull(inputField)
+    val typeText= "Ashutosh"
+    inputField.click()
+    device.wait(Until.hasObject(By.pkg("com.google.android.inputmethod.latin")), 5000)
+    inputField.text=typeText
+        device.wait(Until.hasObject(By.text(typeText)),5000)
+
+
+
 
 }
